@@ -3,466 +3,562 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Darshan Kalambe | Full-Stack Engineer Profile</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Darshan Kalambe | Software Engineer II – Full-Stack Java</title>
+    <meta name="description" content="Darshan Kalambe – Software Engineer II at Deloitte USI. Full-stack Java, Spring Boot, React and microservices engineer with 4 years of experience.">
 
-    <!-- Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            overflow-x: hidden;
-        }
-        
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; overflow-x: hidden; }
         html { scroll-behavior: smooth; }
-
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-        .chart-container {
-            position: relative;
-            width: 100%;
-            margin: 0 auto;
-            height: 250px;
-        }
-        
+        .chart-container { position: relative; width: 100%; margin: 0 auto; height: 250px; }
         @media (min-width: 768px) { .chart-container { height: 320px; } }
-
-        .tab-active { 
-            border-bottom: 3px solid #2563eb; 
-            color: #2563eb; 
-            font-weight: 700; 
-            background-color: rgba(37, 99, 235, 0.05);
-        }
+        .tab-active { border-bottom: 3px solid #2563eb; color: #2563eb; font-weight: 700; background-color: rgba(37,99,235,.05); }
         .tab-inactive { color: #64748b; font-weight: 500; }
         .tab-inactive:hover { color: #1e293b; background-color: #f1f5f9; }
-
-        .hover-card { 
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
-        }
-        .hover-card:hover { 
-            transform: translateY(-4px); 
-            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1); 
-        }
-
+        .hover-card { transition: all .3s cubic-bezier(.4,0,.2,1); }
+        .hover-card:hover { transform: translateY(-4px); box-shadow: 0 12px 20px -5px rgba(0,0,0,.1); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        .project-node.active {
-            border-left: 4px solid #2563eb;
-            background-color: #eff6ff;
-        }
-
-        .profile-img {
-            object-fit: cover;
-            object-position: center 20%;
-        }
+        .project-node.active { border-left: 4px solid #2563eb; background-color: #eff6ff; }
+        .profile-img { object-fit: cover; object-position: center 20%; }
+        .fade-in { animation: fadeIn .4s ease both; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     </style>
-
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 </head>
 <body class="text-slate-800 antialiased">
 
-    <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 min-h-screen flex flex-col gap-4 sm:gap-6">
+<div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 min-h-screen flex flex-col gap-4 sm:gap-6">
 
-        <!-- HEADER SECTION -->
-        <header class="bg-white rounded-3xl shadow-sm p-4 sm:p-6 flex flex-col lg:flex-row justify-between items-center border border-slate-100 gap-6">
-            <div class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left w-full lg:w-auto">
-                <div class="relative group">
-                    <!-- Profile Picture referencing the uploaded file -->
-                    <img src="profile-pic.jpg" alt="Darshan Kalambe" 
-                         onerror="this.src='https://ui-avatars.com/api/?name=Darshan+Kalambe&background=2563eb&color=fff&size=128'"
-                         class="h-24 w-24 sm:h-32 sm:w-32 rounded-2xl profile-img shadow-xl border-2 border-white transition-transform group-hover:scale-105">
-                    <div class="absolute -bottom-2 -right-2 bg-emerald-500 h-6 w-6 rounded-full border-4 border-white shadow-sm" title="Actively Interviewing"></div>
-                </div>
-                <div>
-                    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Darshan Kalambe</h1>
-                    <p class="text-blue-600 font-bold text-sm sm:text-lg">Full-Stack Java Developer</p>
-                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 mt-2 text-slate-500 text-xs sm:text-sm">
-                        <span><i class="fas fa-map-marker-alt mr-2 text-blue-400"></i>Mumbai, India</span>
-                        <span class="hidden sm:inline text-slate-300">|</span>
-                        <span><i class="fas fa-briefcase mr-2 text-blue-400"></i>3+ Years Experience</span>
-                    </div>
+    <!-- HEADER -->
+    <header class="bg-white rounded-3xl shadow-sm p-4 sm:p-6 flex flex-col lg:flex-row justify-between items-center border border-slate-100 gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left w-full lg:w-auto">
+            <div class="relative group">
+                <img src="profile-pic.jpg" alt="Darshan Kalambe"
+                     onerror="this.src='https://ui-avatars.com/api/?name=Darshan+Kalambe&background=2563eb&color=fff&size=128'"
+                     class="h-24 w-24 sm:h-32 sm:w-32 rounded-2xl profile-img shadow-xl border-2 border-white transition-transform group-hover:scale-105">
+                <div class="absolute -bottom-2 -right-2 bg-emerald-500 h-6 w-6 rounded-full border-4 border-white shadow-sm" title="Open to new opportunities"></div>
+            </div>
+            <div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Darshan Kalambe</h1>
+                <p class="text-blue-600 font-bold text-sm sm:text-lg">Full-Stack Java Developer</p>
+                <p class="text-slate-500 text-xs sm:text-sm font-medium mt-0.5">@ Deloitte USI · Healthcare (Ascension)</p>
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 mt-2 text-slate-500 text-xs sm:text-sm">
+                    <span><i class="fas fa-map-marker-alt mr-2 text-blue-400"></i>Mumbai, India</span>
+                    <span class="hidden sm:inline text-slate-300">|</span>
+                    <span><i class="fas fa-briefcase mr-2 text-blue-400"></i>4 Years Experience</span>
+                    <span class="hidden sm:inline text-slate-300">|</span>
+                    <span class="text-emerald-600 font-semibold"><i class="fas fa-circle text-[8px] mr-2"></i>Open to opportunities</span>
                 </div>
             </div>
-            
-            <div class="flex flex-col items-center lg:items-end gap-2 text-xs sm:text-sm w-full lg:w-auto border-t lg:border-t-0 pt-4 lg:pt-0">
-                <a href="mailto:darshankalambe123@gmail.com" class="flex items-center gap-3 text-slate-600 hover:text-blue-600 font-medium transition">
-                    <i class="fas fa-envelope text-blue-500 w-4"></i>darshankalambe123@gmail.com
-                </a>
-                <span class="flex items-center gap-3 text-slate-600 font-medium">
-                    <i class="fas fa-phone text-blue-500 w-4"></i>+91 9372463964
-                </span>
-                <div class="flex gap-4 mt-2">
-                    <a href="https://linkedin.com/in/darshan-kalambe/" target="_blank" class="p-2 rounded-xl bg-slate-50 text-blue-700 hover:bg-blue-50 transition border border-slate-200 shadow-sm"><i class="fab fa-linkedin fa-lg"></i></a>
-                    <a href="https://github.com/Brookli17" target="_blank" class="p-2 rounded-xl bg-slate-50 text-slate-800 hover:bg-slate-200 transition border border-slate-200 shadow-sm"><i class="fab fa-github fa-lg"></i></a>
-                    <a href="https://brookli17.github.io/portfolio/" target="_blank" class="p-2 rounded-xl bg-slate-50 text-emerald-600 hover:bg-emerald-50 transition border border-slate-200 shadow-sm"><i class="fas fa-globe fa-lg"></i></a>
-                </div>
-            </div>
-        </header>
-
-        <!-- NAVIGATION -->
-        <div class="bg-white rounded-t-3xl shadow-sm border border-slate-100 overflow-hidden">
-            <nav class="flex overflow-x-auto no-scrollbar scroll-smooth">
-                <button id="nav-experience" class="flex-1 min-w-[140px] px-4 py-5 text-sm font-bold uppercase tracking-widest focus:outline-none transition-all tab-active" onclick="switchTab('experience')">
-                    <i class="fas fa-code-branch mr-2"></i>Projects
-                </button>
-                <button id="nav-dashboard" class="flex-1 min-w-[140px] px-4 py-5 text-sm font-bold uppercase tracking-widest focus:outline-none transition-all tab-inactive" onclick="switchTab('dashboard')">
-                    <i class="fas fa-chart-pie mr-2"></i>Summary
-                </button>
-                <button id="nav-edu" class="flex-1 min-w-[160px] px-4 py-5 text-sm font-bold uppercase tracking-widest focus:outline-none transition-all tab-inactive" onclick="switchTab('edu')">
-                    <i class="fas fa-graduation-cap mr-2"></i>Edu & Certs
-                </button>
-                <button id="nav-ats" class="flex-1 min-w-[140px] px-4 py-5 text-sm font-bold uppercase tracking-wider focus:outline-none transition-all tab-inactive" onclick="switchTab('ats')">
-                    <i class="fas fa-search mr-2"></i>ATS Audit
-                </button>
-            </nav>
         </div>
 
-        <!-- MAIN CONTENT AREA -->
-        <main id="content-area" class="bg-white rounded-b-3xl shadow-sm p-4 sm:p-10 min-h-[600px] border border-t-0 border-slate-100">
-            <!-- Dynamic Content -->
-        </main>
+        <div class="flex flex-col items-center lg:items-end gap-2 text-xs sm:text-sm w-full lg:w-auto border-t lg:border-t-0 pt-4 lg:pt-0">
+            <a href="mailto:darshankalambe123@gmail.com" class="flex items-center gap-3 text-slate-600 hover:text-blue-600 font-medium transition">
+                <i class="fas fa-envelope text-blue-500 w-4"></i>darshankalambe123@gmail.com
+            </a>
+            <a href="tel:+919372463964" class="flex items-center gap-3 text-slate-600 hover:text-blue-600 font-medium transition">
+                <i class="fas fa-phone text-blue-500 w-4"></i>+91 9372463964
+            </a>
+            <div class="flex gap-4 mt-2">
+                <a href="https://www.linkedin.com/in/darshan-kalambe" target="_blank" rel="noopener" aria-label="LinkedIn" class="p-2 rounded-xl bg-slate-50 text-blue-700 hover:bg-blue-50 transition border border-slate-200 shadow-sm"><i class="fab fa-linkedin fa-lg"></i></a>
+                <a href="https://github.com/Brookli17" target="_blank" rel="noopener" aria-label="GitHub" class="p-2 rounded-xl bg-slate-50 text-slate-800 hover:bg-slate-200 transition border border-slate-200 shadow-sm"><i class="fab fa-github fa-lg"></i></a>
+                <a href="https://brookli17.github.io/My_Portfolio/" target="_blank" rel="noopener" aria-label="Portfolio" class="p-2 rounded-xl bg-slate-50 text-emerald-600 hover:bg-emerald-50 transition border border-slate-200 shadow-sm"><i class="fas fa-globe fa-lg"></i></a>
+            </div>
+        </div>
+    </header>
 
-        <footer class="text-center py-6 text-slate-400 text-xs font-medium">
-            &copy; 2024 Darshan Kalambe • Built with Java, Spring Boot, React, and Cloud Expertise
-        </footer>
+    <!-- NAVIGATION -->
+    <div class="bg-white rounded-t-3xl shadow-sm border border-slate-100 overflow-hidden">
+        <nav class="flex overflow-x-auto no-scrollbar scroll-smooth" id="main-nav">
+            <button id="nav-about" class="nav-btn flex-1 min-w-[120px] px-4 py-5 text-sm font-bold uppercase tracking-wider focus:outline-none transition-all tab-active" onclick="switchTab('about')"><i class="fas fa-user mr-2"></i>About</button>
+            <button id="nav-career" class="nav-btn flex-1 min-w-[120px] px-4 py-5 text-sm font-bold uppercase tracking-wider focus:outline-none transition-all tab-inactive" onclick="switchTab('career')"><i class="fas fa-timeline mr-2"></i>Career</button>
+            <button id="nav-experience" class="nav-btn flex-1 min-w-[120px] px-4 py-5 text-sm font-bold uppercase tracking-wider focus:outline-none transition-all tab-inactive" onclick="switchTab('experience')"><i class="fas fa-code-branch mr-2"></i>Projects</button>
+            <button id="nav-dashboard" class="nav-btn flex-1 min-w-[120px] px-4 py-5 text-sm font-bold uppercase tracking-wider focus:outline-none transition-all tab-inactive" onclick="switchTab('dashboard')"><i class="fas fa-chart-pie mr-2"></i>Skills</button>
+            <button id="nav-edu" class="nav-btn flex-1 min-w-[140px] px-4 py-5 text-sm font-bold uppercase tracking-wider focus:outline-none transition-all tab-inactive" onclick="switchTab('edu')"><i class="fas fa-graduation-cap mr-2"></i>Edu & Certs</button>
+            <button id="nav-ats" class="nav-btn flex-1 min-w-[120px] px-4 py-5 text-sm font-bold uppercase tracking-wider focus:outline-none transition-all tab-inactive" onclick="switchTab('ats')"><i class="fas fa-search mr-2"></i>ATS Audit</button>
+        </nav>
     </div>
 
-    <script>
-        const candidateData = {
-            profile: {
-                name: "Darshan Kalambe",
-                role: "Full-Stack Java Developer",
-                summary: "3+ years experience building scalable microservices and high-performance SPAs for NMIMS Learning Management Systems."
-            },
-            skills: {
-                backend: ["Java", "Spring Boot", "Spring Data JPA", "Hibernate", "Microservices", "REST APIs", "SOAP", "Design Patterns"],
-                frontend: ["React.js", "TypeScript", "JavaScript", "Bootstrap", "JSP", "Thymeleaf", "jQuery"],
-                database: ["MySQL", "Cassandra", "Redis"],
-                tools: ["Docker", "AWS", "RabbitMQ", "Jenkins", "CI/CD", "Git", "LDAP Server", "GitHub"]
-            },
-            education: [
-                { degree: "Post-Graduate Diploma in Java Development", institution: "IT Vedant Education Pvt. Ltd", period: "Jun 2022 - Dec 2022", grade: "Grade: A+" },
-                { degree: "Bachelor of Science (Computer Science)", institution: "Pune Vidyarthi Griha's Vidya Bhawan", period: "May 2019 - May 2022", grade: "CGPA: 7.86" },
-                { degree: "Class XII (HSC)", institution: "Maharashtra State Board", period: "2019", grade: "First Class" },
-                { degree: "Class X (SSC)", institution: "Maharashtra State Board", period: "2017", grade: "First Class" }
-            ],
-            certifications: [
-                { name: "IBM Certified Java Fundamentals", issuer: "IBM", link: "https://drive.google.com/file/d/18WCZyOCWPS7xgwQd7UgvcWHXdHWi-odI/view" },
-                { name: "AWS S3 Basics", issuer: "Coursera", link: "https://www.coursera.org/account/accomplishments/verify/NBZMDJUYKXN9" },
-                { name: "React Basics", issuer: "Coursera", link: "https://www.coursera.org/account/accomplishments/verify/W8Q3B6H893SR" },
-                { name: "SpringBoot Specialist", issuer: "Itvedant Education", link: "https://drive.google.com/file/d/1NRuAP-B080D8ukmyu8hIodfoSOJDKPOX/view" },
-                { name: "MySQL 5.6 Developer", issuer: "Itvedant Education", link: "https://drive.google.com/file/d/1aaIrZArQnnSUeOssEl7S-wz63pjV8dOr/view" },
-                { name: "Programming in HTML5, JS, CSS3", issuer: "Itvedant Education", link: "https://drive.google.com/file/d/1bRZGlisU_QU-XPnDyhK4J7ONZYP_K2eB/view" },
-                { name: "Core Java Certification", issuer: "Itvedant Education", link: "https://drive.google.com/file/d/1pQceHJUMInk53iCyYJInOFY4yf8DbV4K/view" }
-            ],
-            projects: [
-                {
-                    id: "lms",
-                    title: "LMS Core Migration (NMIMS)",
-                    client: "NMIMS Global Access (NGASCE)",
-                    tech: ["React", "TypeScript", "JSP", "Thymeleaf"],
-                    short: "Modernization of Learning Management System modules.",
-                    details: {
-                        problem: "Legacy JSP pages resulted in slow load times and high server overhead for thousands of concurrent students.",
-                        whatIDid: [
-                            "Led the end-to-end migration of learning modules from JSP to React SPAs.",
-                            "Developed a unified API consumption layer to handle multi-platform requests.",
-                            "Optimized asset delivery pipelines to enhance student engagement."
-                        ],
-                        result: "~25% improvement in page load performance for NMIMS students."
-                    },
-                    impact: "25% Faster Loading"
-                },
-                {
-                    id: "waiver",
-                    title: "Course Waiver Microservice",
-                    client: "Admin Portal (NMIMS)",
-                    tech: ["Spring Boot", "Spring Security", "JWT", "Spring Data JPA"],
-                    short: "Automated eligibility validation engine.",
-                    details: {
-                        problem: "Admin faculty manually verified thousands of course waiver requests per semester, leading to delays.",
-                        whatIDid: [
-                            "Built robust REST APIs to validate student eligibility and automate record updates.",
-                            "Secured service using JWT and Spring Security with role-based access.",
-                            "Refactored legacy DAO layers to Spring Data JPA for better query efficiency."
-                        ],
-                        result: "40% reduction in manual admin overhead across thousands of student records."
-                    },
-                    impact: "40% Admin Time Saved"
-                },
-                {
-                    id: "onboarding",
-                    title: "Student Onboarding Microservice",
-                    client: "NMIMS Global Access",
-                    tech: ["Microservices", "JWT", "React", "TypeScript"],
-                    short: "Secure registration and document verification workflow.",
-                    details: {
-                        problem: "The onboarding process was fragmented, requiring manual document validation and verification.",
-                        whatIDid: [
-                            "Architected a standalone microservice for Registration, Verification, and Document Workflows.",
-                            "Implemented JWT authentication to secure sensitive student records.",
-                            "Built a responsive React/TS frontend to guide students through verification."
-                        ],
-                        result: "Reduced onboarding turnaround time by ~30% during admission cycles."
-                    },
-                    impact: "30% Faster Intake"
-                },
-                {
-                    id: "chat",
-                    title: "P2P Live Chat Microservice",
-                    client: "Student Portal (NMIMS)",
-                    tech: ["WebSockets", "RabbitMQ", "Cassandra", "Spring Boot"],
-                    short: "Real-time student collaboration platform.",
-                    details: {
-                        problem: "Students lacked real-time collaborative tools within the student portal.",
-                        whatIDid: [
-                            "Developed a real-time messaging engine with room-based features using WebSockets.",
-                            "Integrated RabbitMQ as a message broker for high-volume event handling.",
-                            "Used Cassandra for horizontally scalable message persistence."
-                        ],
-                        result: "Zero-latency real-time collaboration supporting thousands of concurrent users."
-                    },
-                    impact: "Sub-100ms Latency"
-                }
-            ],
-            metrics: [
-                { label: "Page Load", value: 25 },
-                { label: "API Latency", value: 20 },
-                { label: "Manual Effort", value: 40 },
-                { label: "Onboarding", value: 30 }
-            ],
-            atsKeywords: ["Java", "Spring Boot", "Microservices", "React.js", "TypeScript", "CI/CD", "Docker", "AWS", "REST APIs", "Hibernate", "SQL", "JWT", "RabbitMQ"]
-        };
+    <main id="content-area" class="bg-white rounded-b-3xl shadow-sm p-4 sm:p-10 min-h-[600px] border border-t-0 border-slate-100"></main>
 
-        let activeProject = candidateData.projects[0];
-        let charts = {};
+    <footer class="text-center py-6 text-slate-400 text-xs font-medium">
+        &copy; 2026 Darshan Kalambe • Built with Java, Spring Boot, React, and Cloud Expertise
+    </footer>
+</div>
 
-        function switchTab(tabId) {
-            document.querySelectorAll('nav button').forEach(btn => {
-                btn.className = btn.id === `nav-${tabId}` ? 'flex-1 min-w-[140px] px-4 py-5 text-sm font-bold uppercase tracking-wider focus:outline-none transition-all tab-active' : 'flex-1 min-w-[140px] px-4 py-5 text-sm font-bold uppercase tracking-wider focus:outline-none transition-all tab-inactive';
-            });
-            const content = document.getElementById('content-area');
-            content.innerHTML = '';
-            Object.values(charts).forEach(c => c.destroy());
-
-            if (tabId === 'experience') renderExperience();
-            if (tabId === 'edu') renderEducation();
-            if (tabId === 'dashboard') renderDashboard();
-            if (tabId === 'ats') renderATS();
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+<script>
+const candidateData = {
+    profile: {
+        name: "Darshan Kalambe",
+        role: "Software Engineer II",
+        summary: "Full Stack Java Spring Boot developer with 4 years of experience building backend-heavy microservices for EdTech platforms serving 100K+ students. I've led migrations from legacy JSP to React + TypeScript SPAs, architected RESTful APIs that improved response times by 15%, and built real-time systems using RabbitMQ, Cassandra, and WebSockets. Currently at Deloitte working on enterprise healthcare systems for Ascension Hospitals, focused on performance optimization and production reliability. Open to opportunities where I can drive backend architecture and system design."
+    },
+    highlights: [
+        { icon: "fa-users", value: "100K+", label: "Students served by platforms I've built", color: "text-blue-600 bg-blue-50" },
+        { icon: "fa-gauge-high", value: "25%", label: "Faster front-end after JSP → React migration", color: "text-emerald-600 bg-emerald-50" },
+        { icon: "fa-bolt", value: "15%", label: "Better API response times", color: "text-indigo-600 bg-indigo-50" },
+        { icon: "fa-user-check", value: "30%", label: "Shorter student onboarding time", color: "text-amber-600 bg-amber-50" }
+    ],
+    focusAreas: [
+        { icon: "fa-sitemap", title: "Backend Architecture", text: "Designing Spring Boot microservices and RESTful APIs built to scale." },
+        { icon: "fa-heart-pulse", title: "Enterprise Healthcare", text: "Performance tuning and production reliability for Ascension Hospitals systems at Deloitte." },
+        { icon: "fa-tower-broadcast", title: "Real-Time Systems", text: "WebSockets, RabbitMQ and Cassandra for event-driven, high-volume messaging." },
+        { icon: "fa-cloud", title: "Cloud & Platforms", text: "AWS, Google Cloud Platform, Elasticsearch and ServiceNow." }
+    ],
+    languages: [
+        { name: "English", level: "Professional" },
+        { name: "Hindi", level: "Fluent" },
+        { name: "Marathi", level: "Native" }
+    ],
+    career: [
+        {
+            company: "Deloitte USI",
+            role: "Software Engineer - II",
+            period: "May 2026 – Present",
+            location: "Pune District, Maharashtra, India",
+            current: true,
+            bullets: [
+                "Working on projects for Ascension Hospitals and Health Care.",
+                "Building and enhancing enterprise applications and improving system performance.",
+                "Resolving production issues to keep critical healthcare systems reliable.",
+                "Partnering with business and technical teams to deliver high-quality solutions."
+            ],
+            tags: ["Healthcare", "Enterprise Apps", "Performance", "Production Support"]
+        },
+        {
+            company: "JForce Solutions",
+            role: "Software Engineer",
+            period: "Jul 2023 – May 2026",
+            location: "Vile Parle, Mumbai",
+            current: false,
+            bullets: [
+                "Led migration of core microservices from JSP/Thymeleaf to React + TypeScript, improving front-end performance by 25%.",
+                "Architected scalable RESTful APIs for web and mobile, improving response times by 15%.",
+                "Built a full-stack student onboarding system (React, TypeScript, Spring Boot), cutting onboarding time by 30%.",
+                "Developed real-time peer-to-peer chat using Java, Spring Boot, RabbitMQ, Cassandra and WebSockets."
+            ],
+            tags: ["Spring Boot", "React", "TypeScript", "RabbitMQ", "Cassandra"]
+        },
+        {
+            company: "JForce Solutions",
+            role: "Software Engineer Intern",
+            period: "Jan 2023 – Jul 2023",
+            location: "Vile Parle, Mumbai",
+            current: false,
+            bullets: [
+                "Started as an intern and converted to a full-time Software Engineer role (3 years 5 months total at JForce)."
+            ],
+            tags: ["Java", "Spring Boot"]
         }
+    ],
+    skills: {
+        backend: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "Microservices", "REST APIs", "SOAP", "Design Patterns"],
+        frontend: ["React.js", "TypeScript", "JavaScript", "HTML5/CSS3", "Bootstrap", "JSP", "Thymeleaf", "jQuery"],
+        database: ["MySQL", "Cassandra", "Redis", "Elasticsearch"],
+        platforms: ["Google Cloud Platform", "AWS", "ServiceNow"],
+        tools: ["Docker", "RabbitMQ", "WebSockets", "Jenkins", "CI/CD", "Git", "GitHub", "LDAP", "Claude Code"]
+    },
+    education: [
+        { degree: "Bachelor's Degree, Computer Science", institution: "Pune Vidyarthi Griha's College of Engineering and Technology, Pune", period: "2019 – 2022", grade: "CGPA: 7.86" },
+        { degree: "Postgraduate Degree, Java Development", institution: "Itvedant Education Pvt. Ltd.", period: "Jun 2022 – Dec 2022", grade: "Grade: A+" },
+        { degree: "Class XII (HSC) – Science", institution: "Pune Vidyarthi Griha's College of Engineering and Technology, Pune", period: "Jul 2018 – Feb 2019", grade: "First Class" },
+        { degree: "Class X (SSC)", institution: "Maharashtra State Board", period: "2017", grade: "First Class" }
+    ],
+    certifications: [
+        { name: "Claude Code in Action", issuer: "Anthropic", link: "https://verify.skilljar.com/c/jz9yzwos7ynu", isNew: true },
+        { name: "Claude 101 – Certificate of Completion", issuer: "Anthropic", link: "https://verify.skilljar.com/c/h93meaeqqdgw", isNew: true },
+        { name: "IBM Certified Java Fundamentals", issuer: "IBM", link: "https://drive.google.com/file/d/18WCZyOCWPS7xgwQd7UgvcWHXdHWi-odI/view" },
+        { name: "AWS S3 Basics", issuer: "Coursera", link: "https://www.coursera.org/account/accomplishments/verify/NBZMDJUYKXN9" },
+        { name: "React Basics", issuer: "Coursera", link: "https://www.coursera.org/account/accomplishments/verify/W8Q3B6H893SR" },
+        { name: "SpringBoot Specialist", issuer: "Itvedant Education", link: "https://drive.google.com/file/d/1NRuAP-B080D8ukmyu8hIodfoSOJDKPOX/view" },
+        { name: "MySQL 5.6 Developer", issuer: "Itvedant Education", link: "https://drive.google.com/file/d/1aaIrZArQnnSUeOssEl7S-wz63pjV8dOr/view" },
+        { name: "Programming in HTML5, JS, CSS3", issuer: "Itvedant Education", link: "https://drive.google.com/file/d/1bRZGlisU_QU-XPnDyhK4J7ONZYP_K2eB/view" },
+        { name: "Core Java Certification", issuer: "Itvedant Education", link: "https://drive.google.com/file/d/1pQceHJUMInk53iCyYJInOFY4yf8DbV4K/view" }
+    ],
+    projects: [
+        {
+            id: "lms", title: "LMS Core Migration (NMIMS)", client: "NMIMS Global Access (NGASCE) · JForce Solutions",
+            tech: ["React", "TypeScript", "JSP", "Thymeleaf"],
+            short: "Modernization of Learning Management System modules.",
+            details: {
+                problem: "Legacy JSP pages resulted in slow load times and high server overhead for a platform serving 100K+ students.",
+                whatIDid: [
+                    "Led the end-to-end migration of core microservices from JSP/Thymeleaf to React + TypeScript SPAs.",
+                    "Developed a unified API consumption layer to handle multi-platform requests.",
+                    "Optimized asset delivery pipelines to enhance student engagement."
+                ],
+                result: "~25% improvement in front-end performance for NMIMS students."
+            },
+            impact: "25% Faster Loading"
+        },
+        {
+            id: "api", title: "Scalable REST API Layer", client: "Web & Mobile Platform · JForce Solutions",
+            tech: ["Spring Boot", "REST APIs", "Spring Data JPA", "Hibernate"],
+            short: "Backend APIs powering both web and mobile clients.",
+            details: {
+                problem: "Web and mobile clients needed fast, consistent backend APIs that could scale with growing student traffic.",
+                whatIDid: [
+                    "Architected scalable RESTful APIs shared across web and mobile applications.",
+                    "Refactored legacy DAO layers to Spring Data JPA for better query efficiency.",
+                    "Tuned service and persistence layers to reduce response times."
+                ],
+                result: "~15% improvement in API response times."
+            },
+            impact: "15% Faster APIs"
+        },
+        {
+            id: "waiver", title: "Course Waiver Microservice", client: "Admin Portal (NMIMS) · JForce Solutions",
+            tech: ["Spring Boot", "Spring Security", "JWT", "Spring Data JPA"],
+            short: "Automated eligibility validation engine.",
+            details: {
+                problem: "Admin faculty manually verified thousands of course waiver requests per semester, leading to delays.",
+                whatIDid: [
+                    "Built robust REST APIs to validate student eligibility and automate record updates.",
+                    "Secured the service using JWT and Spring Security with role-based access.",
+                    "Refactored legacy DAO layers to Spring Data JPA for better query efficiency."
+                ],
+                result: "40% reduction in manual admin overhead across thousands of student records."
+            },
+            impact: "40% Admin Time Saved"
+        },
+        {
+            id: "onboarding", title: "Student Onboarding System", client: "NMIMS Global Access · JForce Solutions",
+            tech: ["Spring Boot", "JWT", "React", "TypeScript"],
+            short: "Secure registration and document verification workflow.",
+            details: {
+                problem: "The onboarding process was fragmented, requiring manual document validation and verification.",
+                whatIDid: [
+                    "Built a full-stack onboarding system covering Registration, Verification and Document Workflows.",
+                    "Implemented JWT authentication to secure sensitive student records.",
+                    "Built a responsive React/TypeScript frontend to guide students through verification."
+                ],
+                result: "Cut onboarding time by ~30% during admission cycles."
+            },
+            impact: "30% Faster Intake"
+        },
+        {
+            id: "chat", title: "P2P Live Chat Microservice", client: "Student Portal (NMIMS) · JForce Solutions",
+            tech: ["WebSockets", "RabbitMQ", "Cassandra", "Spring Boot"],
+            short: "Real-time student collaboration platform.",
+            details: {
+                problem: "Students lacked real-time collaborative tools within the student portal.",
+                whatIDid: [
+                    "Developed a real-time peer-to-peer messaging engine with room-based features using WebSockets.",
+                    "Integrated RabbitMQ as a message broker for high-volume event handling.",
+                    "Used Cassandra for horizontally scalable message persistence."
+                ],
+                result: "Real-time collaboration for students across the portal, built on a horizontally scalable messaging stack."
+            },
+            impact: "Real-Time at Scale"
+        },
+        {
+            id: "ascension", title: "Enterprise Healthcare Applications", client: "Ascension Hospitals & Health Care · Deloitte USI",
+            tech: ["Java", "Spring Boot", "Performance Tuning", "Production Support"],
+            short: "Enhancing and stabilizing enterprise healthcare systems.",
+            details: {
+                problem: "Large-scale healthcare applications need to stay fast, reliable and continuously improved for clinical and business teams.",
+                whatIDid: [
+                    "Build and enhance enterprise applications as an SDE-II on the Ascension engagement.",
+                    "Improve system performance and resolve production issues.",
+                    "Partner with business and technical teams to deliver high-quality solutions."
+                ],
+                result: "Focused on performance optimization and production reliability for enterprise healthcare systems."
+            },
+            impact: "Enterprise Healthcare"
+        }
+    ],
+    metrics: [
+        { label: "Front-end Load", value: 25 },
+        { label: "API Response", value: 15 },
+        { label: "Manual Effort", value: 40 },
+        { label: "Onboarding", value: 30 }
+    ],
+    atsKeywords: ["Java", "Spring Boot", "Microservices", "React.js", "TypeScript", "REST APIs", "Spring Security", "Hibernate", "JPA", "JWT", "RabbitMQ", "Cassandra", "WebSockets", "Docker", "AWS", "GCP", "Elasticsearch", "ServiceNow", "CI/CD", "SQL"]
+};
 
-        function renderExperience() {
-            const container = document.getElementById('content-area');
-            container.innerHTML = `
-                <div class="flex flex-col lg:flex-row gap-8 animate-in fade-in duration-500">
-                    <div class="w-full lg:w-1/3 flex flex-col gap-3">
-                        <h2 class="text-xl font-black text-slate-900 uppercase tracking-widest mb-2">Project Portfolio</h2>
-                        ${candidateData.projects.map(p => `
-                            <div onclick="selectProject('${p.id}')" id="card-${p.id}" class="project-node p-5 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50 transition-all ${activeProject.id === p.id ? 'active' : ''}">
-                                <h4 class="font-bold text-slate-800 text-sm">${p.title}</h4>
-                                <p class="text-xs text-slate-500 mt-1">${p.short}</p>
-                            </div>
-                        `).join('')}
-                    </div>
-                    <div id="project-detail" class="w-full lg:w-2/3 bg-slate-50 rounded-2xl p-6 sm:p-10 border border-slate-100 shadow-inner">
-                        <!-- Dynamic Details -->
+let activeProject = candidateData.projects[0];
+let charts = {};
+
+function switchTab(tabId) {
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('tab-active', 'tab-inactive');
+        btn.classList.add(btn.id === `nav-${tabId}` ? 'tab-active' : 'tab-inactive');
+    });
+    const content = document.getElementById('content-area');
+    content.innerHTML = '';
+    Object.values(charts).forEach(c => c.destroy());
+    charts = {};
+
+    ({ about: renderAbout, career: renderCareer, experience: renderExperience,
+       edu: renderEducation, dashboard: renderDashboard, ats: renderATS })[tabId]();
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- ABOUT ---------- */
+function renderAbout() {
+    const d = candidateData;
+    document.getElementById('content-area').innerHTML = `
+        <div class="fade-in space-y-12">
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2">
+                    <h2 class="text-xl font-black text-slate-900 uppercase tracking-widest mb-5 flex items-center gap-3"><i class="fas fa-user text-blue-500"></i> Professional Summary</h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${d.profile.summary}</p>
+                    <div class="flex flex-wrap gap-3 mt-6">
+                        <a href="mailto:darshankalambe123@gmail.com" class="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-blue-700 transition shadow-md"><i class="fas fa-paper-plane"></i> Get in touch</a>
+                        <a href="https://www.linkedin.com/in/darshan-kalambe" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-slate-100 text-slate-700 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-slate-200 transition border border-slate-200"><i class="fab fa-linkedin"></i> LinkedIn</a>
                     </div>
                 </div>
-            `;
-            updateProjectDetail();
-        }
-
-        function selectProject(id) {
-            activeProject = candidateData.projects.find(p => p.id === id);
-            document.querySelectorAll('.project-node').forEach(n => n.classList.remove('active'));
-            document.getElementById(`card-${id}`).classList.add('active');
-            updateProjectDetail();
-        }
-
-        function updateProjectDetail() {
-            const detail = document.getElementById('project-detail');
-            detail.innerHTML = `
-                <div class="animate-in slide-in-from-right duration-300">
-                    <div class="flex flex-col sm:flex-row justify-between items-start gap-4 mb-8">
-                        <div>
-                            <span class="text-[10px] font-black text-blue-500 uppercase tracking-widest">${activeProject.client}</span>
-                            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">${activeProject.title}</h2>
-                        </div>
-                        <div class="bg-emerald-50 text-emerald-700 px-4 py-2 rounded-full text-xs font-bold border border-emerald-100 shadow-sm">${activeProject.impact}</div>
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-100">
+                    <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4"><i class="fas fa-language text-blue-500 mr-2"></i>Languages</h3>
+                    <div class="space-y-3">
+                        ${d.languages.map(l => `<div class="flex justify-between items-center bg-white rounded-xl px-4 py-3 border border-slate-100"><span class="font-bold text-sm text-slate-800">${l.name}</span><span class="text-[10px] font-black text-slate-400 uppercase tracking-wider">${l.level}</span></div>`).join('')}
                     </div>
-                    <div class="space-y-8">
-                        <section>
-                            <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                                <i class="fas fa-exclamation-circle text-blue-400"></i> The Challenge
-                            </h5>
-                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${activeProject.details.problem}</p>
-                        </section>
-                        <section>
-                            <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                                <i class="fas fa-check-circle text-blue-400"></i> Full Implementation Details
-                            </h5>
-                            <ul class="space-y-3">
-                                ${activeProject.details.whatIDid.map(task => `<li class="text-xs sm:text-sm text-slate-700 flex items-start gap-3"><i class="fas fa-terminal text-blue-500 mt-1"></i> ${task}</li>`).join('')}
-                            </ul>
-                        </section>
-                        <section class="bg-white p-6 rounded-2xl border border-slate-200">
-                            <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2">
-                                <i class="fas fa-chart-line text-emerald-500"></i> Business Result
-                            </h5>
-                            <p class="text-sm font-bold text-slate-800">${activeProject.details.result}</p>
-                        </section>
-                        <div class="flex flex-wrap gap-2 pt-4">
-                            ${activeProject.tech.map(t => `<span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-tighter">${t}</span>`).join('')}
-                        </div>
-                    </div>
+                    <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-6 mb-3"><i class="fas fa-location-dot text-blue-500 mr-2"></i>Location</h3>
+                    <p class="text-sm text-slate-600 font-medium">Ghatkopar (E), Mumbai 400075</p>
                 </div>
-            `;
-        }
+            </section>
 
-        function renderEducation() {
-            const container = document.getElementById('content-area');
-            container.innerHTML = `
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 animate-in fade-in duration-500">
-                    <div>
-                        <h2 class="text-xl font-black text-slate-900 uppercase tracking-widest mb-8 flex items-center gap-3">
-                            <i class="fas fa-university text-blue-500"></i> Academic Timeline
-                        </h2>
-                        <div class="space-y-10 border-l-2 border-slate-100 ml-3">
-                            ${candidateData.education.map(e => `
-                                <div class="relative pl-8">
-                                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-blue-500"></div>
-                                    <h4 class="font-bold text-slate-800 text-base leading-tight">${e.degree}</h4>
-                                    <p class="text-blue-600 font-semibold text-xs mt-1">${e.institution}</p>
-                                    <div class="flex justify-between items-center mt-2">
-                                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">${e.period}</span>
-                                        <span class="text-xs font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">${e.grade}</span>
-                                    </div>
+            <section>
+                <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-5">Impact at a Glance</h2>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    ${d.highlights.map(h => `
+                        <div class="hover-card rounded-2xl border border-slate-100 p-5 bg-white">
+                            <div class="h-10 w-10 rounded-xl flex items-center justify-center ${h.color} mb-4"><i class="fas ${h.icon}"></i></div>
+                            <div class="text-3xl font-black text-slate-900">${h.value}</div>
+                            <p class="text-xs text-slate-500 mt-1 leading-snug">${h.label}</p>
+                        </div>`).join('')}
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-5">What I Bring</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    ${d.focusAreas.map(f => `
+                        <div class="hover-card flex gap-4 p-5 rounded-2xl border border-slate-100 bg-slate-50">
+                            <div class="h-11 w-11 shrink-0 rounded-xl bg-white border border-slate-200 text-blue-600 flex items-center justify-center"><i class="fas ${f.icon}"></i></div>
+                            <div><h4 class="font-bold text-slate-800 text-sm">${f.title}</h4><p class="text-xs text-slate-500 mt-1 leading-relaxed">${f.text}</p></div>
+                        </div>`).join('')}
+                </div>
+            </section>
+        </div>`;
+}
+
+/* ---------- CAREER ---------- */
+function renderCareer() {
+    document.getElementById('content-area').innerHTML = `
+        <div class="fade-in max-w-4xl">
+            <h2 class="text-xl font-black text-slate-900 uppercase tracking-widest mb-10 flex items-center gap-3"><i class="fas fa-timeline text-blue-500"></i> Career Timeline</h2>
+            <div class="space-y-10 border-l-2 border-slate-100 ml-3">
+                ${candidateData.career.map(c => `
+                    <div class="relative pl-8">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-4 ${c.current ? 'border-emerald-500' : 'border-blue-500'}"></div>
+                        <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 hover-card">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                                <div>
+                                    <h3 class="font-extrabold text-slate-900 text-lg leading-tight">${c.role}</h3>
+                                    <p class="text-blue-600 font-bold text-sm">${c.company}</p>
                                 </div>
-                            `).join('')}
+                                <div class="sm:text-right">
+                                    <span class="text-xs font-bold text-slate-500">${c.period}</span>
+                                    ${c.current ? '<span class="ml-2 text-[10px] font-black text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full uppercase">Current</span>' : ''}
+                                    <p class="text-[11px] text-slate-400 mt-1"><i class="fas fa-map-marker-alt mr-1"></i>${c.location}</p>
+                                </div>
+                            </div>
+                            <ul class="mt-4 space-y-2">
+                                ${c.bullets.map(b => `<li class="text-sm text-slate-600 flex items-start gap-3"><i class="fas fa-chevron-right text-blue-400 text-[10px] mt-1.5"></i><span>${b}</span></li>`).join('')}
+                            </ul>
+                            <div class="flex flex-wrap gap-2 mt-5">
+                                ${c.tags.map(t => `<span class="bg-white border border-slate-200 text-slate-600 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-tighter">${t}</span>`).join('')}
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <h2 class="text-xl font-black text-slate-900 uppercase tracking-widest mb-8 flex items-center gap-3">
-                            <i class="fas fa-award text-amber-500"></i> Verified Certifications
-                        </h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            ${candidateData.certifications.map(c => `
-                                <a href="${c.link}" target="_blank" class="p-5 bg-white border border-slate-200 rounded-2xl hover:border-blue-500 hover:shadow-lg transition-all group flex flex-col justify-between h-full">
-                                    <div class="flex justify-between items-start mb-3">
-                                        <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 leading-snug">${c.name}</h4>
-                                        <i class="fas fa-external-link-alt text-[10px] text-slate-300 group-hover:text-blue-500"></i>
-                                    </div>
-                                    <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">${c.issuer}</span>
-                                </a>
-                            `).join('')}
-                        </div>
-                    </div>
+                    </div>`).join('')}
+            </div>
+        </div>`;
+}
+
+/* ---------- PROJECTS ---------- */
+function renderExperience() {
+    document.getElementById('content-area').innerHTML = `
+        <div class="flex flex-col lg:flex-row gap-8 fade-in">
+            <div class="w-full lg:w-1/3 flex flex-col gap-3">
+                <h2 class="text-xl font-black text-slate-900 uppercase tracking-widest mb-2">Project Portfolio</h2>
+                ${candidateData.projects.map(p => `
+                    <div onclick="selectProject('${p.id}')" id="card-${p.id}" class="project-node p-5 rounded-xl border border-slate-100 cursor-pointer hover:bg-slate-50 transition-all ${activeProject.id === p.id ? 'active' : ''}">
+                        <h4 class="font-bold text-slate-800 text-sm">${p.title}</h4>
+                        <p class="text-xs text-slate-500 mt-1">${p.short}</p>
+                    </div>`).join('')}
+            </div>
+            <div id="project-detail" class="w-full lg:w-2/3 bg-slate-50 rounded-2xl p-6 sm:p-10 border border-slate-100 shadow-inner"></div>
+        </div>`;
+    updateProjectDetail();
+}
+
+function selectProject(id) {
+    activeProject = candidateData.projects.find(p => p.id === id);
+    document.querySelectorAll('.project-node').forEach(n => n.classList.remove('active'));
+    document.getElementById(`card-${id}`).classList.add('active');
+    updateProjectDetail();
+}
+
+function updateProjectDetail() {
+    document.getElementById('project-detail').innerHTML = `
+        <div class="fade-in">
+            <div class="flex flex-col sm:flex-row justify-between items-start gap-4 mb-8">
+                <div>
+                    <span class="text-[10px] font-black text-blue-500 uppercase tracking-widest">${activeProject.client}</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">${activeProject.title}</h2>
                 </div>
-            `;
-        }
-
-        function renderDashboard() {
-            const container = document.getElementById('content-area');
-            container.innerHTML = `
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 animate-in slide-in-from-bottom duration-500">
-                    <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-inner">
-                        <h3 class="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-8 flex items-center gap-2">
-                           <i class="fas fa-bolt text-blue-500"></i> Performance ROI (%)
-                        </h3>
-                        <div class="chart-container"><canvas id="impactChart"></canvas></div>
-                    </div>
-                    <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-inner">
-                        <h3 class="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-8 flex items-center gap-2">
-                           <i class="fas fa-layer-group text-indigo-500"></i> Skill Proficiency
-                        </h3>
-                        <div class="chart-container"><canvas id="radarChart"></canvas></div>
-                    </div>
+                <div class="bg-emerald-50 text-emerald-700 px-4 py-2 rounded-full text-xs font-bold border border-emerald-100 shadow-sm whitespace-nowrap">${activeProject.impact}</div>
+            </div>
+            <div class="space-y-8">
+                <section>
+                    <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-exclamation-circle text-blue-400"></i> The Challenge</h5>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${activeProject.details.problem}</p>
+                </section>
+                <section>
+                    <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fas fa-check-circle text-blue-400"></i> What I Did</h5>
+                    <ul class="space-y-3">
+                        ${activeProject.details.whatIDid.map(t => `<li class="text-xs sm:text-sm text-slate-700 flex items-start gap-3"><i class="fas fa-terminal text-blue-500 mt-1"></i> ${t}</li>`).join('')}
+                    </ul>
+                </section>
+                <section class="bg-white p-6 rounded-2xl border border-slate-200">
+                    <h5 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2"><i class="fas fa-chart-line text-emerald-500"></i> Business Result</h5>
+                    <p class="text-sm font-bold text-slate-800">${activeProject.details.result}</p>
+                </section>
+                <div class="flex flex-wrap gap-2 pt-4">
+                    ${activeProject.tech.map(t => `<span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-tighter">${t}</span>`).join('')}
                 </div>
-                <div class="mt-12">
-                    <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Expert Technical Toolbox</h3>
-                    <div class="flex flex-wrap gap-2 sm:gap-3">${getAllSkillsHTML()}</div>
+            </div>
+        </div>`;
+}
+
+/* ---------- EDUCATION ---------- */
+function renderEducation() {
+    document.getElementById('content-area').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 fade-in">
+            <div>
+                <h2 class="text-xl font-black text-slate-900 uppercase tracking-widest mb-8 flex items-center gap-3"><i class="fas fa-university text-blue-500"></i> Academic Timeline</h2>
+                <div class="space-y-10 border-l-2 border-slate-100 ml-3">
+                    ${candidateData.education.map(e => `
+                        <div class="relative pl-8">
+                            <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-blue-500"></div>
+                            <h4 class="font-bold text-slate-800 text-base leading-tight">${e.degree}</h4>
+                            <p class="text-blue-600 font-semibold text-xs mt-1">${e.institution}</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">${e.period}</span>
+                                <span class="text-xs font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">${e.grade}</span>
+                            </div>
+                        </div>`).join('')}
                 </div>
-            `;
-            initCharts();
-        }
-
-        function renderATS() {
-            const container = document.getElementById('content-area');
-            container.innerHTML = `
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in fade-in duration-500">
-                    <div class="bg-slate-900 p-8 rounded-[40px] text-center flex flex-col items-center">
-                        <h3 class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-8">Match Strength</h3>
-                        <div class="relative flex items-center justify-center p-3 rounded-full bg-slate-800 border-[10px] border-emerald-500 w-44 h-44 shadow-[0_0_30px_rgba(16,185,129,0.2)]">
-                            <div class="text-center"><span class="text-6xl font-black text-white">92</span><span class="block text-xs font-bold text-emerald-400 mt-1 uppercase">Excellent</span></div>
-                        </div>
-                        <p class="mt-10 text-xs text-slate-400 leading-relaxed">Profile layout optimized for high-speed parsing in modern ATS environments.</p>
-                    </div>
-                    <div class="bg-white p-8 rounded-[40px] border border-slate-200 lg:col-span-2 shadow-sm">
-                        <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-10">Extraction Results</h3>
-                        <div class="flex flex-wrap gap-2">
-                            ${candidateData.atsKeywords.map(k => `<span class="bg-slate-50 text-slate-600 border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold transition-all hover:bg-blue-600 hover:text-white"># ${k}</span>`).join('')}
-                        </div>
-                    </div>
+            </div>
+            <div>
+                <h2 class="text-xl font-black text-slate-900 uppercase tracking-widest mb-8 flex items-center gap-3"><i class="fas fa-award text-amber-500"></i> Certifications</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    ${candidateData.certifications.map(c => {
+                        const inner = `
+                            <div class="flex justify-between items-start mb-3 gap-2">
+                                <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 leading-snug">${c.name}</h4>
+                                ${c.link ? '<i class="fas fa-external-link-alt text-[10px] text-slate-300 group-hover:text-blue-500"></i>' : '<i class="fas fa-circle-check text-emerald-500 text-xs"></i>'}
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">${c.issuer}</span>
+                                ${c.isNew ? '<span class="text-[9px] font-black text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full uppercase">New</span>' : ''}
+                            </div>`;
+                        const cls = "p-5 bg-white border border-slate-200 rounded-2xl hover:border-blue-500 hover:shadow-lg transition-all group flex flex-col justify-between h-full";
+                        return c.link ? `<a href="${c.link}" target="_blank" rel="noopener" class="${cls}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
+                    }).join('')}
                 </div>
-            `;
-        }
+            </div>
+        </div>`;
+}
 
-        function getAllSkillsHTML() {
-            const types = { backend: 'bg-blue-600 text-white shadow-blue-100', frontend: 'bg-indigo-500 text-white shadow-indigo-100', database: 'bg-slate-800 text-white shadow-slate-100', tools: 'bg-emerald-600 text-white shadow-emerald-100' };
-            let html = '';
-            for (let cat in candidateData.skills) {
-                candidateData.skills[cat].forEach(s => {
-                    html += `<span class="px-4 py-2 rounded-2xl text-[10px] sm:text-xs font-black uppercase tracking-tighter ${types[cat]} transition-all hover:scale-105 cursor-default whitespace-nowrap mb-2">${s}</span>`;
-                });
-            }
-            return html;
-        }
+/* ---------- SKILLS ---------- */
+function renderDashboard() {
+    document.getElementById('content-area').innerHTML = `
+        <div class="fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-inner">
+                    <h3 class="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-8 flex items-center gap-2"><i class="fas fa-bolt text-blue-500"></i> Measured Impact (%)</h3>
+                    <div class="chart-container"><canvas id="impactChart"></canvas></div>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 shadow-inner">
+                    <h3 class="text-[10px] font-black text-slate-700 uppercase tracking-widest mb-8 flex items-center gap-2"><i class="fas fa-layer-group text-indigo-500"></i> Skill Proficiency</h3>
+                    <div class="chart-container"><canvas id="radarChart"></canvas></div>
+                </div>
+            </div>
+            <div class="mt-12">
+                <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Technical Toolbox</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">${getSkillGroupsHTML()}</div>
+            </div>
+        </div>`;
+    initCharts();
+}
 
-        function initCharts() {
-            const barCtx = document.getElementById('impactChart').getContext('2d');
-            charts.impact = new Chart(barCtx, {
-                type: 'bar',
-                data: {
-                    labels: candidateData.metrics.map(m => m.label),
-                    datasets: [{ data: candidateData.metrics.map(m => m.value), backgroundColor: ['#2563eb', '#4f46e5', '#10b981', '#f59e0b'], borderRadius: 12 }]
-                },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-            });
+function getSkillGroupsHTML() {
+    const groups = {
+        backend:   { label: "Backend",             icon: "fa-server",   cls: "bg-blue-600" },
+        frontend:  { label: "Frontend",            icon: "fa-window-maximize", cls: "bg-indigo-500" },
+        database:  { label: "Data & Search",       icon: "fa-database", cls: "bg-slate-800" },
+        platforms: { label: "Cloud & Platforms",   icon: "fa-cloud",    cls: "bg-sky-600" },
+        tools:     { label: "DevOps & Tooling",    icon: "fa-screwdriver-wrench", cls: "bg-emerald-600" }
+    };
+    return Object.keys(groups).map(k => `
+        <div class="rounded-2xl border border-slate-100 p-5 bg-white">
+            <h4 class="text-xs font-black text-slate-700 uppercase tracking-widest mb-4"><i class="fas ${groups[k].icon} mr-2 text-slate-400"></i>${groups[k].label}</h4>
+            <div class="flex flex-wrap gap-2">
+                ${candidateData.skills[k].map(s => `<span class="px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-tighter text-white ${groups[k].cls}">${s}</span>`).join('')}
+            </div>
+        </div>`).join('');
+}
 
-            const radarCtx = document.getElementById('radarChart').getContext('2d');
-            charts.radar = new Chart(radarCtx, {
-                type: 'radar',
-                data: {
-                    labels: ['Backend', 'Frontend', 'Database', 'DevOps', 'Architecture'],
-                    datasets: [{ 
-                        data: [95, 82, 88, 75, 90], 
-                        backgroundColor: 'rgba(37, 99, 235, 0.15)', 
-                        borderColor: '#2563eb', 
-                        pointBackgroundColor: '#2563eb',
-                        borderWidth: 3
-                    }]
-                },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-            });
-        }
+function initCharts() {
+    charts.impact = new Chart(document.getElementById('impactChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: candidateData.metrics.map(m => m.label),
+            datasets: [{ data: candidateData.metrics.map(m => m.value), backgroundColor: ['#2563eb', '#4f46e5', '#10b981', '#f59e0b'], borderRadius: 12 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' } } } }
+    });
+    charts.radar = new Chart(document.getElementById('radarChart').getContext('2d'), {
+        type: 'radar',
+        data: {
+            labels: ['Backend', 'Frontend', 'Database', 'Cloud/DevOps', 'Architecture'],
+            datasets: [{ data: [95, 82, 85, 78, 90], backgroundColor: 'rgba(37,99,235,.15)', borderColor: '#2563eb', pointBackgroundColor: '#2563eb', borderWidth: 3 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { r: { suggestedMin: 0, suggestedMax: 100, ticks: { display: false } } } }
+    });
+}
 
-        document.addEventListener('DOMContentLoaded', () => switchTab('experience'));
-    </script>
+/* ---------- ATS ---------- */
+function renderATS() {
+    document.getElementById('content-area').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 fade-in">
+            <div class="bg-slate-900 p-8 rounded-[40px] text-center flex flex-col items-center">
+                <h3 class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-8">Match Strength</h3>
+                <div class="relative flex items-center justify-center p-3 rounded-full bg-slate-800 border-[10px] border-emerald-500 w-44 h-44 shadow-[0_0_30px_rgba(16,185,129,0.2)]">
+                    <div class="text-center"><span class="text-6xl font-black text-white">92</span><span class="block text-xs font-bold text-emerald-400 mt-1 uppercase">Excellent</span></div>
+                </div>
+                <p class="mt-10 text-xs text-slate-400 leading-relaxed">Profile layout optimized for high-speed parsing in modern ATS environments.</p>
+            </div>
+            <div class="bg-white p-8 rounded-[40px] border border-slate-200 lg:col-span-2 shadow-sm">
+                <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-10">Extraction Results</h3>
+                <div class="flex flex-wrap gap-2">
+                    ${candidateData.atsKeywords.map(k => `<span class="bg-slate-50 text-slate-600 border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold transition-all hover:bg-blue-600 hover:text-white"># ${k}</span>`).join('')}
+                </div>
+            </div>
+        </div>`;
+}
+
+document.addEventListener('DOMContentLoaded', () => switchTab('about'));
+</script>
 </body>
 </html>
